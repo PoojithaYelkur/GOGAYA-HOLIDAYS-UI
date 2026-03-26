@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gogaga Holidays — Explore Your Dream Destinations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+
+<div class="loader" id="loader">
+  <div class="loader-text">Gogaga Holidays</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+
+<header id="navbar">
+  <div class="logo">
+    <span class="logo-icon">✦</span>
+    <span>Gogaga Holidays</span>
+  </div>
+  <nav>
+    <a href="#destinations" class="nav-link">Destinations</a>
+    <a href="#packages" class="nav-link">Packages</a>
+    <a href="#hotels" class="nav-link">Hotels</a>
+    <button id="darkModeToggle" aria-label="Toggle dark mode">
+      <span class="toggle-icon">🌙</span>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="parallax-bg" id="parallaxBg"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal">Discover · Explore · Experience</p>
+    <h1 class="hero-title reveal">
+      Explore The<br>
+      <em>World</em> ✈️
+    </h1>
+    <p class="hero-sub reveal">Curated journeys to the world's most extraordinary destinations</p>
+
+    <div class="search-box reveal">
+      <div class="search-inner">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Where do you want to go?">
+        <button onclick="searchDestination()" class="btn-search">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- BOOKING STRIP -->
+<section class="booking-strip reveal-section">
+  <div class="booking-form" id="bookingStrip">
+    <div class="form-group">
+  <label>Destination</label>
+  <div class="custom-select" id="destinationDropdown">
+    <div class="select-selected">Select Destination</div>
+
+    <div class="select-options">
+
+      <div data-value="bali">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200">
+        <span>Bali</span>
+      </div>
+
+      <div data-value="paris">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=200">
+        <span>Paris</span>
+      </div>
+
+      <div data-value="dubai">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=200">
+        <span>Dubai</span>
+      </div>
+
+      <div data-value="maldives">
+        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=200">
+        <span>Maldives</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <select id="destinationSelect" class = "hidden-select" onchange="loadHotels()">
+      <option value="">Select Destination</option>
+      <option value="bali">🌴 Bali</option>
+      <option value="paris">🗼 Paris</option>
+      <option value="dubai">🏙️ Dubai</option>
+      <option value="maldives">🏝️ Maldives</option>
+      <option value="switzerland">🏔️ Switzerland</option>
+      <option value="tokyo">🎌 Tokyo</option>
+      <option value="newyork">🗽 New York</option>
+    </select>
+    <span class="select-icon">⌄</span>
+
+    <div class="form-group">
+      <label>Hotel</label>
+      <select id="hotelSelect">
+        <option>Select Hotel</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+  <label for="checkin">Check In Date</label>
+  <input type="date" id="checkin">
+</div>
+
+<div class="form-group">
+  <label for="checkout">Check Out Date</label>
+  <input type="date" id="checkout">
+</div>
+
+<div class="form-group">
+  <label>Rooms</label>
+
+  <div class="custom-select" id="roomsDropdown">
+    <div class="select-selected">1 Room</div>
+
+    <div class="select-options">
+      <div data-value="1">1 Room</div>
+      <div data-value="2">2 Rooms</div>
+      <div data-value="3">3 Rooms</div>
+      <div data-value="4">4 Rooms</div>
+    </div>
+  </div>
+</div>
+
+
+    <select id="rooms" class = "hidden-select">
+      <option value="1">1 Room</option>
+      <option value="2">2 Rooms</option>
+      <option value="3">3 Rooms</option>
+      <option value="4">4 Rooms</option>
+    </select>
+    <span class="select-icon">⌄</span>
+
+
+    <button onclick="calculatePrice()" class="btn-price">
+      <span>Check Price</span>
+      <span class="btn-arrow">→</span>
+    </button>
+  </div>
+
+
+  <div id="result" class="price-result hidden">
+    <button class="result-close" onclick="closeResult()">✕</button>
+    <div class="result-inner">
+      <div class="result-hotel">
+        <span class="result-icon">🏨</span>
+        <span id="resultHotel"></span>
+      </div>
+      <div class="result-details">
+        <span id="resultDays"></span>
+        <span id="resultRooms"></span>
+      </div>
+      <div class="result-total" id="resultTotal"></div>
+    </div>
+    <button onclick="openBookingFromResult()" class="btn-book-result">Book This Stay →</button>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="section">
+  <div class="section-header reveal-section">
+    <p class="section-label">Around the Globe</p>
+    <h2 class="section-title">Top Destinations</h2>
+  </div>
+
+  <div class="cards" id="destinationList">
+    <div class="card reveal-card" data-dest="bali">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Bali" loading="lazy">
+        <div class="card-overlay">
+          <span class="card-tag">Asia</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Bali</h3>
+        <p>Tropical paradise of temples & beaches</p>
+        <span class="card-price">From ₹40,000</span>
+      </div>
+    </div>
+
+    <div class="card reveal-card" data-dest="paris">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris" loading="lazy">
+        <div class="card-overlay">
+          <span class="card-tag">Europe</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Paris</h3>
+        <p>The city of love, art, and cuisine</p>
+        <span class="card-price">From ₹80,000</span>
+      </div>
+    </div>
+
+    <div class="card reveal-card" data-dest="dubai">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai" loading="lazy">
+        <div class="card-overlay">
+          <span class="card-tag">Middle East</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Dubai</h3>
+        <p>Ultra-modern luxury in the desert</p>
+        <span class="card-price">From ₹50,000</span>
+      </div>
+    </div>
+
+    <div class="card reveal-card" data-dest="maldives">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&q=80" alt="Maldives" loading="lazy">
+        <div class="card-overlay">
+          <span class="card-tag">Island</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Maldives</h3>
+        <p>Crystal waters, overwater bungalows</p>
+        <span class="card-price">From ₹1,20,000</span>
+      </div>
+    </div>
+
+    <div class="card reveal-card" data-dest="switzerland">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80" alt="Switzerland" loading="lazy">
+        <div class="card-overlay">
+          <span class="card-tag">Europe</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Switzerland</h3>
+        <p>Alpine scenery and storybook villages</p>
+        <span class="card-price">From ₹1,00,000</span>
+      </div>
+    </div>
+
+    <div class="card reveal-card" data-dest="tokyo">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo" loading="lazy">
+        <div class="card-overlay">
+          <span class="card-tag">Asia</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Tokyo</h3>
+        <p>Ancient traditions meet neon futures</p>
+        <span class="card-price">From ₹70,000</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- HOTELS -->
+<section id="hotels" class="section section-alt">
+  <div class="section-header reveal-section">
+    <p class="section-label">Where You'll Stay</p>
+    <h2 class="section-title">Available Hotels</h2>
+  </div>
+  <div id="hotelContainer" class="hotel-grid">
+    <div class="hotel-empty">
+      <span>🗺️</span>
+      <p>Select a destination above to see hotels</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" class="section">
+  <div class="section-header reveal-section">
+    <p class="section-label">Handpicked For You</p>
+    <h2 class="section-title">Special Holiday Packages</h2>
+  </div>
+
+  <div class="packages-grid">
+
+    <div class="package reveal-card">
+      <div class="package-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Bali">
+        <div class="package-badge">Best Seller</div>
+      </div>
+      <div class="package-body">
+        <h3>Bali Escape</h3>
+        <p>5 nights · 2 adults · All inclusive</p>
+        <div class="package-footer">
+          <span class="pkg-price">₹40,000</span>
+          <button onclick="bookNow('Bali Escape', '₹40,000')" class="btn-pkg">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="package reveal-card featured">
+      <div class="package-img">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris">
+        <div class="package-badge">Featured</div>
+      </div>
+      <div class="package-body">
+        <h3>Paris Romance</h3>
+        <p>7 nights · 2 adults · Breakfast incl.</p>
+        <div class="package-footer">
+          <span class="pkg-price">₹80,000</span>
+          <button onclick="bookNow('Paris Romance', '₹80,000')" class="btn-pkg">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="package reveal-card">
+      <div class="package-img">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai">
+        <div class="package-badge">Luxury</div>
+      </div>
+      <div class="package-body">
+        <h3>Dubai Luxury</h3>
+        <p>4 nights · 2 adults · Full board</p>
+        <div class="package-footer">
+          <span class="pkg-price">₹50,000</span>
+          <button onclick="bookNow('Dubai Luxury', '₹50,000')" class="btn-pkg">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" class="modal" onclick="closeModal(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-header">
+      <p class="modal-label">You're booking</p>
+      <h2 id="packageName"></h2>
+      <span id="packagePrice" class="modal-price"></span>
+    </div>
+    <div class="modal-body">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="bookingName" placeholder="John Doe">
+      </div>
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" id="bookingEmail" placeholder="john@example.com">
+      </div>
+      <div class="input-group">
+        <label>Phone (optional)</label>
+        <input type="tel" id="bookingPhone" placeholder="+91 98765 43210">
+      </div>
+      <button onclick="confirmBooking()" class="btn-confirm">
+        <span>Confirm Booking</span>
+        <span>✈️</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🎉</span>
+  <span id="toastMessage">Booking Confirmed!</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span>Gogaga Holidays</span>
+      </div>
+      <p>Making every journey unforgettable since 2015.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#hotels">Hotels</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Gogaga Holidays. Crafted with ❤️ for wanderers.</p>
+    <p> Your Destination....Our Responsibillity.</p>
+  </div>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>
